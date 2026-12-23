@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="th" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Arthit Chatusor | Game Developer</title>
+  <meta name="description" content="พอร์ตโฟลิโอของ Arthit Chatusor รวมผลงานเว็บแอป เกม CINDER เครื่องมือ AI และบทความพัฒนาเว็บบน BorntoDev">
+  <link rel="icon" href="assets/icons/logo.svg">
+  <link rel="stylesheet" href="tailwind.css">
+  <script>
+    try {
+      if (localStorage.getItem('arthit-theme') === 'light') document.documentElement.dataset.theme = 'light'
+    } catch {}
+  </script>
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <svg class="hidden" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="m4 3 4-.5 2.2 5.7-2.1 2a16 16 0 0 0 5.7 5.7l2-2.1 5.7 2.2-.5 4q-.3 2-3 1.5A19 19 0 0 1 2.5 6Q2 3.3 4 3Z"/></symbol>
+  </svg>
+  <a class="sr-only focus:not-sr-only" href="#main">ข้ามไปเนื้อหาหลัก</a>
+  <header class="sticky top-0 z-30 border-b backdrop-blur-xl" id="header">
+    <div class="wrap flex items-center justify-between gap-4 h-[74px]">
+      <a class="brand" href="#top"><img src="assets/icons/logo.svg" width="37" height="37" alt="">Arthit<span>Dev</span></a>
+      <nav aria-label="เมนูหลัก">
+        <button type="button" id="burger" class="square lg:hidden" aria-label="เมนูหลัก" aria-controls="menu" aria-expanded="false" popovertarget="menu">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <ul id="menu" popover="auto">
+          <li><a href="#top" aria-current="location">หน้าแรก</a></li>
+          <li><a href="#services">ทักษะ</a></li>
+          <li><a href="#projects">โปรเจกต์</a></li>
+          <li><a href="#game">เกม</a></li>
+          <li><a href="#blog">บล็อก</a></li>
+          <li class="lg:hidden"><a href="#contact">ติดต่อ</a></li>
+        </ul>
+      </nav>
+      <div class="flex items-center gap-3 max-lg:ml-auto">
+        <button type="button" id="theme" class="square" aria-label="เปลี่ยนเป็นธีมสว่าง">
+          <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+          <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z"/></svg>
+        </button>
+        <a class="btn primary small max-sm:hidden" href="#contact">ติดต่อผม <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap grid lg:grid-cols-[1fr_1.02fr] items-center gap-12 xl:gap-16">
+        <div>
+          <p class="greeting"><span class="status"></span>สวัสดีครับ ผมชื่อ</p>
+          <h1 class="font-bold">Arthit Chatusor<br></h1>
+          <p class="intro">ผมติดตามเทคโนโลยีใหม่ ๆ ในวงการไอที โดยเฉพาะการใช้ AI ช่วยเขียนโค้ด</p>
+          <div class="flex flex-wrap gap-3 mt-8">
+            <a class="btn primary" href="#projects">ดูผลงาน <svg class="icon" aria-hidden="true"><use href="#next"/></svg></a>
+            <a class="btn secondary" href="https://github.com/Arthitphk" target="_blank" rel="noopener"><img class="mono-icon" src="assets/icons/github.svg" width="21" height="21" alt="">GitHub</a>
+          </div>
+        </div>
+        <figure class="terminal">
+          <figcaption class="flex items-center justify-between relative">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="absolute left-1/2 -translate-x-1/2 whitespace-nowrap">~/arthit/workspace</span>
+            <button type="button" class="p-3" id="zoom-studio" aria-label="ขยายภาพโต๊ะทำงาน"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+          </figcaption>
+          <img src="assets/studio.webp" fetchpriority="high" width="1672" height="941" alt="ภาพพิกเซลอาร์ตโต๊ะเขียนโค้ดและเกมยามค่ำคืนกับแมวดำ">
+        </figure>
+      </div>
+    </section>
+    <div class="tech border-y">
+      <ul class="wrap flex flex-wrap justify-between items-center" aria-label="เทคโนโลยีที่ใช้">
+        <li><img src="assets/icons/html5.svg" alt="">HTML5</li>
+        <li><img src="assets/icons/javascript.svg" alt="">JavaScript</li>
+        <li><img src="assets/icons/typescript.svg" alt="">TypeScript</li>
+        <li><img src="assets/icons/react.svg" alt="">React</li>
+        <li><img src="assets/icons/tailwindcss.svg" alt="">Tailwind CSS</li>
+        <li><img src="assets/icons/unity.svg" class="mono-icon" alt="">Unity</li>
+        
+      </ul>
+    </div>
+
+    <section class="wrap section" id="services">
+      <p class="label">// Skills &amp; Tools</p>
+      <h2>สิ่งที่ผมทำ</h2>
+      <div class="grid gap-5 md:grid-cols-3">
+        <article class="panel skill">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 3l-4 18"/></svg>
+          <h3>Web Development</h3>
+          <p>ทำเว็บแอปด้วย React และ TypeScript จัดหน้าให้ใช้งานง่ายทั้งบนมือถือและคอมพิวเตอร์</p>
+        </article>
+        <article class="panel skill">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h8c3 0 4 2 5 6l1 5a2.6 2.6 0 0 1-4.4 2L15 16H9l-2.6 3a2.6 2.6 0 0 1-4.4-2l1-5c1-4 2-6 5-6Z"/><path d="M6 11h4m-2-2v4m7-1h.1M18 10h.1"/></svg>
+          <h3>Game Development</h3>
+          <p>สร้างตัวละคร 3D ใน Blender และเขียนระบบควบคุมการเคลื่อนไหวด้วย C# ใน Unity</p>
+          <ul class="tags mt-4"><li>AI Game Dev</li></ul>
+        </article>
+        <article class="panel skill">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3c1.3 6.4 2.6 7.7 9 9-6.4 1.3-7.7 2.6-9 9-1.3-6.4-2.6-7.7-9-9 6.4-1.3 7.7-2.6 9-9ZM19 1v6m-3-3h6m-3 12v5m-2.5-2.5h5"/></svg>
+          <h3>AI Tools</h3>
+          <p>ใช้ ChatGPT ช่วยแตกไอเดียและวางแผน ใช้ Codex ช่วยเขียนโค้ด ตรวจบั๊ก และทดสอบต้นแบบ</p>
+        </article>
+      </div>
+    </section>
+    <section class="band" id="projects">
+      <div class="wrap section">
+        <p class="label">// Projects</p>
+        <h2>โปรเจกต์ของผม</h2>
+        <div class="grid gap-6 md:grid-cols-3">
+          <article class="panel project">
+            <img src="assets/myapp.jpg" loading="lazy" width="1280" height="720" alt="หน้าแรกของ MyApp พร้อมรายการงาน โน้ต และปฏิทิน">
+            <h3>MyApp</h3>
+            <p>เว็บจัดการงานส่วนตัว สร้างรายการสิ่งที่ต้องทำ จดโน้ต และวางแผนผ่านปฏิทินในที่เดียว</p>
+            <ul class="tags" aria-label="เทคโนโลยี"><li>React</li><li>Tailwind CSS</li><li>Vite</li></ul>
+            <footer>
+              <a class="stretched" href="https://magenta-cendol-9f253f.netlify.app/" target="_blank" rel="noopener" aria-label="ดูเว็บไซต์ MyApp">ดูเว็บไซต์ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            </footer>
+          </article>
+          <article class="panel project">
+            <img src="assets/coding-tech.jpg" loading="lazy" width="1280" height="720" alt="หน้าเลือกคอร์สของ CodingTech">
+            <h3>CodingTech</h3>
+            <p>เว็บเรียนเขียนโปรแกรม ค้นหาคอร์สตามชื่อ เลือกหมวดหมู่ และดูวิดีโอบทเรียน</p>
+            <ul class="tags" aria-label="เทคโนโลยี"><li>React</li><li>TypeScript</li><li>Tailwind CSS</li></ul>
+            <footer>
+              <a class="stretched" href="https://zesty-sprinkles-5c7fc7.netlify.app/" target="_blank" rel="noopener" aria-label="ดูเว็บไซต์ CodingTech">ดูเว็บไซต์ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            </footer>
+          </article>
+          <article class="panel project">
+            <img src="assets/shopcart.jpg" loading="lazy" width="1440" height="810" alt="หน้าร้าน Shopcart">
+            <h3>Shopcart</h3>
+            <p>หน้าเว็บร้านค้าออนไลน์ จัดสินค้าเป็นหมวดหมู่ พร้อมแถบเลื่อนดูสินค้าและโปรโมชัน</p>
+            <ul class="tags" aria-label="เทคโนโลยี"><li>HTML</li><li>Bootstrap</li><li>JavaScript</li><li>Swiper</li></ul>
+            <footer>
+              <a class="stretched" href="https://shoppingcartexemple.netlify.app/" target="_blank" rel="noopener" aria-label="ดูเว็บไซต์ Shopcart">ดูเว็บไซต์ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="game" class="wrap section">
+      <p class="label">// Game Project</p>
+      <h2>โปรเจกต์เกม</h2>
+      <article class="panel grid md:grid-cols-[1.2fr_1fr] items-center">
+        <button id="view-game" class="relative h-full" aria-label="ขยายภาพ CINDER">
+          <img class="w-full h-full object-contain aspect-[5/4]" src="assets/cinder/Turnaround.png" width="1245" height="1020" loading="lazy" alt="โมเดล CINDER ด้านหน้า ด้านข้าง และด้านหลัง">
+          <span class="absolute bottom-4 right-4 p-2 bg-black/50 text-white rounded-lg"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+        </button>
+        <div class="p-6 lg:p-12">
+          <h3 class="text-4xl lg:text-5xl tracking-tight">CINDER</h3>
+          <p class="my-4">โปรเจกต์เกม 3D ที่ผมเริ่มจากการสร้างตัวละครสวมฮู้ดและเสื้อกั๊กสะท้อนแสงสไตล์ Low Poly ใน Unity</p>
+          <ul class="tags" aria-label="เทคโนโลยี"><li>Unity</li><li>C#</li><li>Blender</li></ul>
+          <div class="thumbs flex gap-3 mt-8" role="group" aria-label="เลือกภาพ CINDER">
+            <button aria-pressed="true"><img src="assets/cinder/Turnaround.png" alt="โมเดล CINDER ด้านหน้า ด้านข้าง และด้านหลัง" loading="lazy"></button>
+            <button aria-pressed="false"><img src="assets/cinder/Cinder.png" alt="CINDER แบบเต็มตัว" loading="lazy"></button>
+            <button aria-pressed="false"><img src="assets/cinder/Detail.png" alt="รายละเอียดเสื้อและกระเป๋าสะพายของ CINDER" loading="lazy"></button>
+            <button aria-pressed="false"><img src="assets/cinder/Pose.png" alt="ท่าเคลื่อนไหวของ CINDER" loading="lazy"></button>
+          </div>
+        </div>
+      </article>
+    </section>
+    <section class="band" id="blog">
+      <div class="wrap section max-w-sm md:max-w-[49.5rem]">
+        <p class="label">// Blog</p>
+        <h2>บทความของผม</h2>
+        <div class="grid gap-6 md:grid-cols-2">
+          <article class="post">
+            <img class="block h-[200px] w-full object-cover object-[50%_64%]" src="assets/tailwind-card.webp" alt="" width="1000" height="1000" loading="lazy">
+            <div class="flex flex-1 flex-col items-start p-5">
+              <span class="post-category">Tailwind CSS</span>
+              <h3 class="mb-2 text-xl leading-snug">
+                <a class="stretched transition-colors" href="https://www.borntodev.com/2024/04/17/สร้างการ์ดง่ายๆ-ด้วย-tailwindcss/" target="_blank" rel="noopener">สร้างการ์ดง่ายๆ ด้วย TailwindCSS</a>
+              </h3>
+              <p class="mb-5 text-sm leading-relaxed">ลองสร้างการ์ดทีละขั้น ตั้งแต่ติดตั้ง Tailwind CSS ใน Vite ไปจนถึงจัดวางรูปภาพ ข้อความ และปุ่มด้วยคลาสยูทิลิตี</p>
+              <footer class="mt-auto flex items-center gap-2.5">
+                <img src="assets/nont-arthit.png" alt="" class="size-9 rounded-full object-cover ring-1" width="96" height="96" loading="lazy">
+                <div>
+                  <p class="text-[13px] font-semibold">Nont Arthit</p>
+                  <p class="text-xs"><time datetime="2024-04-17">17 เมษายน 2024</time> · อ่าน 4 นาที</p>
+                </div>
+              </footer>
+            </div>
+          </article>
+          <article class="post">
+            <img class="block h-[200px] w-full object-cover object-[50%_64%]" src="assets/bootstrap-grid.webp" alt="" width="1000" height="1000" loading="lazy">
+            <div class="flex flex-1 flex-col items-start p-5">
+              <span class="post-category">Bootstrap</span>
+              <h3 class="mb-2 text-xl leading-snug">
+                <a class="stretched transition-colors" href="https://www.borntodev.com/2024/04/25/grid-system-ใน-bootstrap/" target="_blank" rel="noopener">Grid System ใน Bootstrap</a>
+              </h3>
+              <p class="mb-5 text-sm leading-relaxed">ทำความรู้จักระบบกริด 12 คอลัมน์ของ Bootstrap และวิธีปรับจำนวนคอลัมน์ให้พอดีกับหน้าจอมือถือและคอมพิวเตอร์</p>
+              <footer class="mt-auto flex items-center gap-2.5">
+                <img src="assets/nont-arthit.png" alt="" class="size-9 rounded-full object-cover ring-1" width="96" height="96" loading="lazy">
+                <div>
+                  <p class="text-[13px] font-semibold">Nont Arthit</p>
+                  <p class="text-xs"><time datetime="2024-04-25">25 เมษายน 2024</time> · อ่าน 4 นาที</p>
+                </div>
+              </footer>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section text-center" id="contact">
+      <div class="wrap">
+        <p class="label">// Contact</p>
+        <h2>ติดต่อผม</h2>
+        <div class="flex flex-wrap justify-center gap-4">
+          <a class="btn primary" href="tel:0646542170"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>064-654-2170</a>
+          <a class="btn secondary" href="https://github.com/Arthitphk" target="_blank" rel="noopener"><img class="mono-icon" src="assets/icons/github.svg" width="21" height="21" alt="">GitHub / Arthitphk</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="border-t">
+    <div class="wrap flex items-center justify-between gap-3 py-7 text-sm">
+      <p>© 2026 Arthit Chatusor</p>
+      <a class="inline-flex gap-2" href="#top">กลับด้านบน <svg class="icon -rotate-90" aria-hidden="true"><use href="#next"/></svg></a>
+    </div>
+  </footer>
+
+  <dialog id="viewer" aria-labelledby="caption">
+    <div class="flex items-center justify-between py-2 px-4 gap-4">
+      <p id="caption" aria-live="polite"></p>
+      <button class="square shrink-0" aria-label="ปิด" autofocus><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+    </div>
+    <img id="preview" alt="">
+    <div id="controls" class="flex items-center justify-center gap-4 py-3">
+      <button class="square" aria-label="ภาพก่อนหน้า"><svg class="icon rotate-180" aria-hidden="true"><use href="#next"/></svg></button>
+      <span class="text-sm"></span>
+      <button class="square" aria-label="ภาพถัดไป"><svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
+    </div>
+  </dialog>
+</body>
+</html>
