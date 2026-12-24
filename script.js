@@ -75,42 +75,36 @@ const viewer = document.querySelector('#viewer');
 const caption = viewer.querySelector('#caption');
 const preview = viewer.querySelector('#preview');
 const controls = viewer.querySelector('#controls');
-const gameImage = document.querySelector('#view-game img');
-const thumbnails = [...document.querySelectorAll('.thumbs button')];
+const certificates = [...document.querySelectorAll('.certificate button')];
 let current = 0;
 
-function selectImage(index) {
-  current = (index + thumbnails.length) % thumbnails.length;
-  thumbnails.forEach((button, i) => button.setAttribute('aria-pressed', String(i === current)));
-  const image = thumbnails[current].querySelector('img');
-  gameImage.src = image.src;
-  gameImage.alt = image.alt;
-  if (viewer.open) {
-    preview.src = image.src;
-    caption.textContent = image.alt;
-  }
-  controls.querySelector('span').textContent = (current + 1) + ' / ' + thumbnails.length;
-}
-thumbnails.forEach((button, index) => button.addEventListener('click', () => selectImage(index)));
-controls.querySelector('button:first-child').addEventListener('click', () => selectImage(current - 1));
-controls.querySelector('button:last-child').addEventListener('click', () => selectImage(current + 1));
-viewer.addEventListener('keydown', event => {
-  if (controls.hidden) return;
-  if (event.key === 'ArrowLeft') selectImage(current - 1);
-  if (event.key === 'ArrowRight') selectImage(current + 1);
-});
-
-function showImage(image) {
-  controls.hidden = image !== gameImage;
+function setPreview(image) {
   preview.src = image.src;
   caption.textContent = image.alt;
-  viewer.showModal();
 }
-document.querySelector('#view-game').addEventListener('click', () => {
-  showImage(gameImage);
-  selectImage(current);
+function selectCertificate(index) {
+  current = (index + certificates.length) % certificates.length;
+  setPreview(certificates[current].querySelector('img'));
+  controls.querySelector('span').textContent = (current + 1) + ' / ' + certificates.length;
+}
+controls.querySelector('button:first-child').addEventListener('click', () => selectCertificate(current - 1));
+controls.querySelector('button:last-child').addEventListener('click', () => selectCertificate(current + 1));
+viewer.addEventListener('keydown', event => {
+  if (controls.hidden) return;
+  if (event.key === 'ArrowLeft') selectCertificate(current - 1);
+  if (event.key === 'ArrowRight') selectCertificate(current + 1);
 });
-document.querySelector('#zoom-studio').addEventListener('click', () => showImage(document.querySelector('.terminal img')));
+
+certificates.forEach((button, index) => button.addEventListener('click', () => {
+  controls.hidden = false;
+  selectCertificate(index);
+  viewer.showModal();
+}));
+document.querySelector('#zoom-studio').addEventListener('click', () => {
+  controls.hidden = true;
+  setPreview(document.querySelector('.terminal img'));
+  viewer.showModal();
+});
 viewer.querySelector('[autofocus]').addEventListener('click', () => viewer.close());
 viewer.addEventListener('click', event => {
   if (event.target === viewer) viewer.close();

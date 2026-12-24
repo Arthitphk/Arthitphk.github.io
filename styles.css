@@ -164,10 +164,8 @@
   .project footer .icon { @apply size-4; }
   .stretched::after { content: ""; @apply absolute inset-0; }
   .project footer a:hover { text-decoration: underline; }
-  #view-game { background: #383838; }
-  .thumbs button { @apply rounded-xl border-2 border-transparent overflow-clip; width: min(22%,5rem); }
-  .thumbs [aria-pressed="true"] { border-color: var(--purple); }
-  .thumbs img { @apply w-full aspect-square object-cover object-top; }
+  .certificate button { @apply relative block w-full; }
+  .certificate img { @apply block w-full h-auto; }
   .post {
     @apply relative flex max-w-sm flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white text-gray-900 transition duration-200 hover:shadow-xl motion-safe:hover:-translate-y-1;
   }
