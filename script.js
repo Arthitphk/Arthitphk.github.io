@@ -90,21 +90,14 @@ function selectCertificate(index) {
 controls.querySelector('button:first-child').addEventListener('click', () => selectCertificate(current - 1));
 controls.querySelector('button:last-child').addEventListener('click', () => selectCertificate(current + 1));
 viewer.addEventListener('keydown', event => {
-  if (controls.hidden) return;
   if (event.key === 'ArrowLeft') selectCertificate(current - 1);
   if (event.key === 'ArrowRight') selectCertificate(current + 1);
 });
 
 certificates.forEach((button, index) => button.addEventListener('click', () => {
-  controls.hidden = false;
   selectCertificate(index);
   viewer.showModal();
 }));
-document.querySelector('#zoom-studio').addEventListener('click', () => {
-  controls.hidden = true;
-  setPreview(document.querySelector('.terminal img'));
-  viewer.showModal();
-});
 viewer.querySelector('[autofocus]').addEventListener('click', () => viewer.close());
 viewer.addEventListener('click', event => {
   if (event.target === viewer) viewer.close();

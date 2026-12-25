@@ -130,18 +130,11 @@
   [data-theme="light"] .role { background-image: linear-gradient(100deg,#7942dc, #305dc4 53%, #05768a); }
   .caret { display: inline-block; height: .84em; width: .052em; margin-left: .09em; vertical-align: -.04em; background: var(--cyan); }
   .intro { @apply text-lg; line-height: 1.8; max-width: 29rem; }
-  .terminal {
-    @apply overflow-clip rounded-2xl border;
-    background: #161725;
+  .portrait {
+    @apply block mx-auto rounded-2xl border;
     border-color: #47435f;
     box-shadow: 0 27px 55px -25px #030416bf, 0 0 65px -20px #7755ff61;
   }
-  .terminal figcaption { font: 400 .8rem Jet, monospace; color: #b7b6d0; }
-  .terminal .icon { @apply size-4; }
-  .dots { @apply flex gap-[7px] ml-4; }
-  .dots i { @apply size-[11px] rounded-full bg-[#ff655e]; }
-  .dots i:nth-child(2) { background: #ffbf45; }
-  .dots i:last-child { background: #36cb69; }
   .tech ul { @apply py-7 gap-y-5; }
   .tech li { @apply inline-flex items-center gap-2.5 font-semibold; color: var(--muted); }
   .tech img { @apply size-7; }
@@ -197,9 +190,6 @@
     .intro { font-size: 1rem; }
     .btn { @apply px-5; }
     .hero { padding-block: 2.9rem; }
-    .terminal figcaption { font-size: .68rem; }
-    .dots { @apply ml-3 gap-1; }
-    .dots i { @apply size-2; }
   }
   @media (prefers-reduced-motion: no-preference) {
     html { scroll-behavior: smooth; }
