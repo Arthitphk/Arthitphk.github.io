@@ -124,9 +124,9 @@
   .caret { display: inline-block; height: .84em; width: .052em; margin-left: .09em; vertical-align: -.04em; background: var(--cyan); }
   .intro { @apply text-lg; line-height: 1.8; max-width: 29rem; }
   .portrait {
-    @apply block mx-auto rounded-2xl border;
-    border-color: #2f4a3c;
-    box-shadow: 0 27px 55px -25px #030416bf, 0 0 65px -20px #16803d61;
+    @apply block mx-auto;
+    mask-image: linear-gradient(to top, transparent, black 32%), linear-gradient(to left, transparent, black 12%);
+    mask-composite: intersect;
   }
   .tech ul { @apply py-7 gap-y-5; }
   .tech li { @apply inline-flex items-center gap-2.5 font-semibold; color: var(--muted); }
