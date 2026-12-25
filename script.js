@@ -71,6 +71,16 @@ highlightSection();
 window.addEventListener('scroll', highlightSection, { passive: true });
 window.addEventListener('resize', highlightSection);
 
+const filters = document.querySelectorAll('.filter');
+const skillCards = document.querySelectorAll('.skill-card');
+filters.forEach(button => button.addEventListener('click', () => {
+  const category = button.dataset.filter;
+  filters.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+  skillCards.forEach(card => {
+    card.hidden = category !== 'all' && card.dataset.category !== category;
+  });
+}));
+
 const viewer = document.querySelector('#viewer');
 const caption = viewer.querySelector('#caption');
 const preview = viewer.querySelector('#preview');
